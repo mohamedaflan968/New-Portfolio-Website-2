@@ -1,324 +1,887 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="styles.scss">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- ====================================================================
+         SITE CONFIG  (edit once)
+         1. Replace "your-site-domain.com" with your real domain (used by
+            canonical URL, Open Graph and the sitemap).
+         2. Replace every href="#social" with your real profile URLs
+            (GitHub, LinkedIn, Facebook, Instagram).
+         ===================================================================== -->
+    <title>Mohamed Aflan | Full Stack Developer &amp; UI/UX Designer in Sri Lanka</title>
+    <meta name="description" content="Portfolio of Mohamed Aflan - a full stack developer and UI/UX designer from Sri Lanka. I build fast, responsive websites and web apps with HTML, CSS, JavaScript, React, PHP, Laravel and MySQL.">
+    <meta name="keywords" content="developer portfolio, frontend developer, web developer, full stack developer, ui ux designer, it support, sri lanka web developer, mohamed aflan">
+    <meta name="author" content="Mohamed Aflan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mohamed Aflan">
+    <meta property="og:title" content="Mohamed Aflan | Full Stack Developer & UI/UX Designer">
+    <meta property="og:description" content="I build fast, responsive websites and web apps with clean code and modern practices. Based in Sri Lanka.">
+    <meta property="og:url" content="https://your-site-domain.com/">
+    <meta property="og:image" content="https://your-site-domain.com/assets/og-image.png">
+    <meta property="og:locale" content="en_US">
 
-        <title>Mohamed Aflan</title>
-    </head>
-    <body>
-        <!-- 🎄 Christmas Stars Effect -->
-<div id="christmas-stars"></div>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mohamed Aflan | Full Stack Developer & UI/UX Designer">
+    <meta name="twitter:description" content="I build fast, responsive websites and web apps with clean code and modern practices.">
+    <meta name="twitter:image" content="https://your-site-domain.com/assets/og-image.png">
 
+    <link rel="canonical" href="https://your-site-domain.com/">
 
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Mohamed Aflan <i class="fa-solid fa-dice"></i></a>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script>document.documentElement.classList.add("js");</script>
+
+    <script>
+    (function () {
+        try {
+            var t = localStorage.getItem('theme');
+            if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohamed Aflan",
+      "url": "https://your-site-domain.com/",
+      "image": "https://your-site-domain.com/me new2.png",
+      "jobTitle": "Full Stack Developer & UI/UX Designer",
+      "email": "mailto:mohamedaflan968@gmail.com",
+      "telephone": "+94760562969",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "E/6/3 Ampara Road",
+        "addressLocality": "Sammanthurai",
+        "addressCountry": "LK"
+      },
+      "knowsAbout": [
+        "HTML", "CSS", "JavaScript", "React", "Bootstrap", "Tailwind CSS",
+        "PHP", "Laravel", "Node.js", "MySQL", "MongoDB", "Python",
+        "UI/UX Design", "Responsive Web Design", "Git", "GitHub", "IT Support",
+        "Hardware Support", "Networking"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Mohamed Aflan - Portfolio",
+      "url": "https://your-site-domain.com/"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- ===== INTRO / BOOT ANIMATION ===== -->
+    <div class="intro" id="intro" aria-hidden="false" role="presentation">
+        <button class="intro__skip" type="button" id="introSkip" tabindex="-1">Skip intro <i class="fa-solid fa-forward" aria-hidden="true"></i></button>
+
+        <div class="intro__scene">
+            <div class="intro__art">
+                <svg class="intro__svg" viewBox="0 0 340 250" width="300" height="220" role="img" aria-label="Cartoon of a technician repairing a computer">
+                    <!-- floor -->
+                    <line x1="22" y1="232" x2="318" y2="232" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- desk -->
+                    <rect x="146" y="172" width="152" height="8" rx="4" fill="#475569"/>
+                    <rect x="158" y="180" width="10" height="52" rx="3" fill="#3b4a63"/>
+                    <rect x="276" y="180" width="10" height="52" rx="3" fill="#3b4a63"/>
+                    <rect x="146" y="172" width="26" height="8" rx="4" fill="#64748b"/>
+
+                    <!-- keyboard -->
+                    <rect x="150" y="166" width="44" height="8" rx="4" fill="#334155"/>
+                    <rect x="154" y="168.5" width="5" height="3" rx="1" fill="#475569"/>
+                    <rect x="162" y="168.5" width="5" height="3" rx="1" fill="#475569"/>
+                    <rect x="170" y="168.5" width="5" height="3" rx="1" fill="#475569"/>
+
+                    <!-- monitor stand -->
+                    <rect x="232" y="152" width="16" height="21" rx="3" fill="#334155"/>
+                    <rect x="222" y="164" width="36" height="8" rx="3" fill="#334155"/>
+
+                    <!-- monitor frame -->
+                    <rect x="196" y="66" width="96" height="86" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                    <!-- screen -->
+                    <rect x="202" y="72" width="84" height="70" rx="4" fill="#0b1220"/>
+                    <!-- animated code lines -->
+                    <rect class="intro__code" x="208" y="80" width="52" height="4" rx="2" fill="#34d399"/>
+                    <rect class="intro__code intro__code--2" x="208" y="90" width="40" height="4" rx="2" fill="#60a5fa"/>
+                    <rect class="intro__code intro__code--3" x="208" y="100" width="46" height="4" rx="2" fill="#34d399"/>
+                    <rect class="intro__code intro__code--4" x="208" y="110" width="28" height="4" rx="2" fill="#a78bfa"/>
+                    <rect class="intro__cursor" x="208" y="122" width="7" height="4" rx="1.5" fill="#7dd3fc"/>
+
+                    <!-- repair scan ring -->
+                    <circle class="intro__ring" cx="244" cy="108" r="58" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 12" opacity=".5"/>
+
+                    <!-- floating screwdriver -->
+                    <g transform="translate(268 36)">
+                        <g class="intro__screwdriver">
+                            <rect x="-3" y="-15" width="6" height="10" rx="2.5" fill="#f59e0b"/>
+                            <rect x="-1.5" y="-5" width="3" height="15" rx="1" fill="#cbd5e1"/>
+                            <rect x="-4" y="10" width="8" height="5" rx="1.5" fill="#94a3b8"/>
+                        </g>
+                    </g>
+
+                    <!-- person: chair -->
+                    <rect x="46" y="220" width="46" height="7" rx="3.5" fill="#293548"/>
+                    <rect x="66" y="158" width="7" height="62" rx="3.5" fill="#293548"/>
+                    <!-- back arm (behind body) -->
+                    <rect x="38" y="132" width="42" height="11" rx="5.5" fill="#1d4ed8"/>
+                    <!-- legs -->
+                    <rect x="52" y="148" width="36" height="48" rx="12" fill="#1e3a8a"/>
+                    <line x1="70" y1="154" x2="70" y2="196" stroke="#16295e" stroke-width="2"/>
+                    <!-- torso -->
+                    <rect x="50" y="104" width="40" height="50" rx="14" fill="#3b82f6"/>
+                    <!-- neck -->
+                    <rect x="62" y="94" width="12" height="14" rx="4" fill="#f2c9a0"/>
+                    <!-- head -->
+                    <circle cx="68" cy="78" r="21" fill="#f2c9a0"/>
+                    <!-- hair -->
+                    <path d="M47 76 A21 21 0 0 1 89 76 Z" fill="#1f2937"/>
+                    <!-- headphones -->
+                    <path d="M47 72 A21 21 0 0 1 89 72" fill="none" stroke="#a78bfa" stroke-width="6"/>
+                    <rect x="41" y="68" width="8" height="16" rx="4" fill="#a78bfa"/>
+                    <rect x="87" y="68" width="8" height="16" rx="4" fill="#a78bfa"/>
+                    <!-- typing front arm -->
+                    <g class="intro__arm" transform="translate(86 116)">
+                        <rect x="0" y="0" width="50" height="12" rx="6" fill="#2563eb"/>
+                        <circle cx="58" cy="6" r="7" fill="#f2c9a0"/>
+                    </g>
+                </svg>
+                <span class="intro__spark intro__spark--1" aria-hidden="true"></span>
+                <span class="intro__spark intro__spark--2" aria-hidden="true"></span>
+            </div>
+
+            <div class="intro__terminal">
+                <div class="intro__terminal-head" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                    <em>almaspark — boot</em>
                 </div>
+                <pre class="intro__terminal-body"><code id="introType"></code><span class="intro__caret" aria-hidden="true">▌</span></pre>
+            </div>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active-link">Ho<i class="fa-solid fa-house"></i>e</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">Ab<i class="fa-regular fa-address-card"></i>ut</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skil<i class="fa-solid fa-check"></i>s</a></li>
-                        <li class="nav__item"><a href="#work" class="nav__link">Work&nbsp;<i class="fa-solid fa-briefcase"></i></a></li>
-                        <li class="nav__item"><a href="#contact" class="nav__link">Con<i class="fa-solid fa-phone"></i>act</a></li>
-                        <li class="nav__item"><a href="Qr Generator/text.html" class="nav__link"> Create-QR<i class="fa-solid fa-qrcode"></i></a></li>
+            <div class="intro__progress" aria-hidden="true"><span id="introProgressBar"></span></div>
+            <p class="intro__status" id="introStatus">Initializing system…</p>
+        </div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- ===== HEADER / NAV ===== -->
+    <header class="site-header" id="siteHeader">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="#home" class="brand" aria-label="Mohamed Aflan - back to top">
+                <span class="brand__mark">MA</span>
+                <span class="brand__text">Mohamed <em>Aflan</em></span>
+            </a>
+
+            <ul class="nav__list" id="navList">
+                <li><a class="nav__link is-active" href="#home">Home</a></li>
+                <li><a class="nav__link" href="#about">About</a></li>
+                <li><a class="nav__link" href="#skills">Skills</a></li>
+                <li><a class="nav__link" href="#services">Services</a></li>
+                <li><a class="nav__link" href="#projects">Projects</a></li>
+                <li><a class="nav__link" href="#experience">Experience</a></li>
+                <li><a class="nav__link" href="#education">Education</a></li>
+                <li><a class="nav__link" href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav__actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon" id="themeIconMoon" aria-hidden="true"></i>
+                    <i class="fa-solid fa-sun" id="themeIconSun" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn--primary btn--sm nav__cta" href="#contact">Hire Me</a>
+                <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navList">
+                    <span class="hamburger" aria-hidden="true"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main id="main">
+
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="home">
+            <div class="hero__bg" aria-hidden="true">
+                <span class="blob blob--1"></span>
+                <span class="blob blob--2"></span>
+                <span class="grid-dots"></span>
+            </div>
+
+            <div class="hero__container container">
+                <div class="hero__content">
+                    <span class="hero__badge" data-reveal>
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        Available for freelance work
+                    </span>
+                    <h1 class="hero__title" data-reveal>
+                        Hi, I'm <span class="grad-text">Mohamed Aflan</span>
+                    </h1>
+                    <p class="hero__roles" data-reveal aria-live="polite">
+                        <span class="hero__prefix">I'm a</span>
+                        <span class="hero__typed" id="typedText">Frontend Developer</span>
+                        <span class="hero__caret" aria-hidden="true"></span>
+                    </p>
+                    <p class="hero__desc" data-reveal>
+                        A passionate full stack developer &amp; UI/UX designer from Sri Lanka. I craft
+                        fast, responsive and accessible websites and web applications with clean code
+                        and modern development practices.
+                    </p>
+
+                    <div class="hero__cta" data-reveal>
+                        <a href="#projects" class="btn btn--primary">View My Work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="About%20Me/About.html" class="btn btn--outline">Download CV <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+                        <a href="#contact" class="btn btn--ghost">Contact Me</a>
+                    </div>
+
+                    <ul class="hero__social" data-reveal aria-label="Social media">
+                        <li><a href="#social" class="social-btn" aria-label="GitHub (add your URL)"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                        <li><a href="#social" class="social-btn" aria-label="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        <li><a href="#social" class="social-btn" aria-label="Facebook (add your URL)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                        <li><a href="https://wa.me/94760562969" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
-
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I'am <span class="home__title-color">Aflan</span><br> FullStack Developer <br>
-                        & UI/UX Designer</h1>
-
-                    <a href="About Me/About.html" class="button">Download CV <i class="fa-solid fa-download"></i></a>
-                </div>
-
-                <div class="home__social">
-                    <a href="" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
-                    <a href="" class="home__social-icon"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                </div>
-
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="60" y="60" href="me new2.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
-
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
-
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="me new.jpg" alt="">
+                <div class="hero__visual" data-reveal>
+                    <div class="hero__frame">
+                        <img src="me new2.png" alt="Portrait of Mohamed Aflan, full stack developer and UI/UX designer" width="427" height="585" fetchpriority="high">
+                        <span class="float-chip float-chip--1"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Dev</span>
+                        <span class="float-chip float-chip--2"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> UI/UX</span>
+                        <span class="float-chip float-chip--3"><i class="fa-solid fa-headset" aria-hidden="true"></i> IT Support</span>
                     </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle">I'am Mohamed Aflan</h2>
-                        <p class="about__text">A passionate full-stack developer and aspiring software engineer, skilled in creating responsive, user-friendly web applications using HTML, CSS, JavaScript, and modern frameworks like React and Laravel. Experienced in PHP & MySQL, Bootstrap, and UI/UX design for both web and mobile interfaces. I have a strong foundation in software development principles, version control (Git), and problem-solving. I focus on delivering high-performance, scalable, and accessible digital experiences with clean code and modern development practices.
-</p>           
-                    </div>                                   
                 </div>
-            </section>
+            </div>
 
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
+            <a href="#about" class="hero__scroll" aria-label="Scroll to About section">
+                <span>Scroll</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+        </section>
 
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle"> Expertise  </h2>
-                        <p class="skills__text">A Frontend Developer who crafts user-friendly, interactive web interfaces using HTML, CSS, JavaScript, and UI/UX design technologies. Skilled in frameworks like React, Bootstrap, and experienced in building clean, responsive layouts with a focus on user experience.</p>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-react"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name"> Frontend Framework-React</span>
-                            </div>
-                            <div class="skills__bar skills__html">
+        <!-- ===== ABOUT ===== -->
+        <section class="section" id="about">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">Who I am</span>
+                    <h2 class="section__title">About <span class="grad-text">Me</span></h2>
+                </header>
 
-                            </div>
-                            <div>
-                                <span class="skills__percentage">65%</span>
-                            </div>
+                <div class="about__grid">
+                    <div class="about__media" data-reveal>
+                        <div class="about__photo">
+                            <img src="me new.jpg" alt="Mohamed Aflan sitting with a laptop, smiling" width="864" height="1184" loading="lazy">
                         </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-laravel"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name">Laravel</span>
-                            </div>
-                            <div class="skills__bar skills__html">
+                        <a href="About%20Me/About.html" class="btn btn--primary about__cv-btn">
+                            View Full CV <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                        </a>
+                    </div>
 
-                            </div>
-                            <div>
-                                <span class="skills__percentage">60%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-bootstrap"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name">Bootstrap,Tailwind CSS</span>
-                            </div>
-                            <div class="skills__bar skills__html">
+                    <div class="about__body" data-reveal>
+                        <h3 class="about__name">I'm Mohamed Aflan</h3>
+                        <p class="about__text">
+                            A passionate full-stack developer and aspiring software engineer, skilled in creating
+                            responsive, user-friendly web applications using HTML, CSS, JavaScript, and modern
+                            frameworks like React and Laravel. Experienced in PHP &amp; MySQL, Bootstrap, and UI/UX
+                            design for both web and mobile interfaces.
+                        </p>
+                        <p class="about__text">
+                            I have a strong foundation in software development principles, version control (Git),
+                            and problem-solving. I focus on delivering high-performance, scalable, and accessible
+                            digital experiences with clean code and modern development practices.
+                        </p>
 
-                            </div>
-                            <div>
-                                <span class="skills__percentage">95%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-php"></i>&nbsp;<i class="fa-brands fa-java"></i>&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name">Backend Languages-PHP,C#,Java</span>
-                            </div>
-                            <div class="skills__bar skills__html">
+                        <ul class="about__facts">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Frontend &amp; Backend Development</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> UI/UX Design &amp; Prototyping</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Database Design &amp; Management</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> IT Support &amp; Help Desk</li>
+                        </ul>
 
+                        <div class="stats" data-reveal>
+                            <div class="stat">
+                                <span class="stat__num" data-counter="9">0</span><span class="stat__plus">+</span>
+                                <span class="stat__label">Projects Completed</span>
                             </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
+                            <div class="stat">
+                                <span class="stat__num" data-counter="20">0</span><span class="stat__plus">+</span>
+                                <span class="stat__label">Technologies</span>
                             </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-solid fa-database"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name">Database Management – MySQL, MongoDB</span>
+                            <div class="stat">
+                                <span class="stat__num" data-counter="3">0</span><span class="stat__plus">+</span>
+                                <span class="stat__label">Years Experience</span>
                             </div>
-                            <div class="skills__bar skills__html">
-
-                            </div>
-                            <div>
-                                <span class="skills__percentage">95%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-html5"></i>&nbsp;<i class='bx bxl-css3 skills__icon'></i><i class="fa-brands fa-js"></i>&nbsp;
-                                <span class="skills__name">Html,Css,Js</span>
-                            </div>
-                            <div class="skills__bar skills__css">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">90%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-brands fa-figma"></i>&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name">UI/UX Design</span>
-                            </div>
-                            <div class="skills__bar skills__js">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class="fa-solid fa-g"></i>&nbsp;&nbsp;&nbsp;&nbsp;
-                                <span class="skills__name"> Version Control-GIT & GITHUB </span>
-                            </div>
-                            <div class="skills__bar skills__ux">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">75%</span>
+                            <div class="stat">
+                                <span class="stat__num" data-counter="4">0</span><span class="stat__plus"></span>
+                                <span class="stat__label">Certifications</span>
                             </div>
                         </div>
                     </div>
-                    
-                    <div>              
-                        <img src="work3.jpg" alt="" class="skills__img">
+                </div>
+            </div>
+        </section>
+        <!-- ===== SKILLS ===== -->
+        <section class="section section--alt" id="skills">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">What I use</span>
+                    <h2 class="section__title">My <span class="grad-text">Skills</span></h2>
+                </header>
+
+                <div class="skills__grid">
+                    <article class="card skill-card" data-reveal>
+                        <h3 class="skill-card__title"><i class="fa-solid fa-code" aria-hidden="true"></i> Frontend</h3>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy"> HTML</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy"> CSS</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy"> JavaScript</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" width="18" height="18" loading="lazy"> Bootstrap</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy"> Tailwind CSS</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy"> React</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-reveal>
+                        <h3 class="skill-card__title"><i class="fa-solid fa-server" aria-hidden="true"></i> Backend &amp; Languages</h3>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" width="18" height="18" loading="lazy"> PHP</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="18" height="18" loading="lazy"> MySQL</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy"> Node.js</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" width="18" height="18" loading="lazy"> Laravel</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" width="18" height="18" loading="lazy"> Python</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="" width="18" height="18" loading="lazy"> C#</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy"> Java</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" width="18" height="18" loading="lazy"> MongoDB</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-reveal>
+                        <h3 class="skill-card__title"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" width="18" height="18" loading="lazy"> Git</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="18" height="18" loading="lazy"> GitHub</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" width="18" height="18" loading="lazy"> VS Code</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="18" height="18" loading="lazy"> Figma</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="" width="18" height="18" loading="lazy"> Postman</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="" width="18" height="18" loading="lazy"> Photoshop</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg" alt="" width="18" height="18" loading="lazy"> WordPress</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-reveal>
+                        <h3 class="skill-card__title"><i class="fa-solid fa-headset" aria-hidden="true"></i> IT Support &amp; Tools</h3>
+                        <div class="chips">
+                            <span class="chip"><i class="fa-brands fa-windows" aria-hidden="true"></i> Windows</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="" width="18" height="18" loading="lazy"> Linux</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg" alt="" width="18" height="18" loading="lazy"> Ubuntu</span>
+                            <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" alt="" width="18" height="18" loading="lazy"> Android</span>
+                            <span class="chip"><i class="fa-solid fa-computer" aria-hidden="true"></i> Hardware &amp; Repair</span>
+                            <span class="chip"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Networking</span>
+                            <span class="chip"><i class="fa-solid fa-disk" aria-hidden="true"></i> OS Install &amp; Formatting</span>
+                            <span class="chip"><i class="fa-solid fa-print" aria-hidden="true"></i> Printers</span>
+                            <span class="chip"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Troubleshooting</span>
+                            <span class="chip"><i class="fa-solid fa-display" aria-hidden="true"></i> Remote Support</span>
+                        </div>
+                    </article>
+
+                    <article class="card skill-card" data-reveal>
+                        <h3 class="skill-card__title"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Other</h3>
+                        <div class="chips">
+                            <span class="chip"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> UI/UX</span>
+                            <span class="chip"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Responsive Design</span>
+                            <span class="chip"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> SEO</span>
+                            <span class="chip"><i class="fa-solid fa-headset" aria-hidden="true"></i> IT Support</span>
+                            <span class="chip"><i class="fa-solid fa-database" aria-hidden="true"></i> Database Management</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="proficiency card" data-reveal>
+                    <h3 class="proficiency__title">Core Proficiency</h3>
+                    <div class="proficiency__list">
+                        <div class="bar"><span class="bar__label">HTML / CSS / JavaScript</span><span class="bar__track"><span class="bar__fill" style="--w:90%"></span></span><span class="bar__val">90%</span></div>
+                        <div class="bar"><span class="bar__label">Bootstrap / Tailwind CSS</span><span class="bar__track"><span class="bar__fill" style="--w:95%"></span></span><span class="bar__val">95%</span></div>
+                        <div class="bar"><span class="bar__label">PHP / C# / Java</span><span class="bar__track"><span class="bar__fill" style="--w:85%"></span></span><span class="bar__val">85%</span></div>
+                        <div class="bar"><span class="bar__label">MySQL / MongoDB</span><span class="bar__track"><span class="bar__fill" style="--w:95%"></span></span><span class="bar__val">95%</span></div>
+                        <div class="bar"><span class="bar__label">React</span><span class="bar__track"><span class="bar__fill" style="--w:65%"></span></span><span class="bar__val">65%</span></div>
+                        <div class="bar"><span class="bar__label">Laravel</span><span class="bar__track"><span class="bar__fill" style="--w:60%"></span></span><span class="bar__val">60%</span></div>
+                        <div class="bar"><span class="bar__label">UI/UX Design</span><span class="bar__track"><span class="bar__fill" style="--w:85%"></span></span><span class="bar__val">85%</span></div>
+                        <div class="bar"><span class="bar__label">Git &amp; GitHub</span><span class="bar__track"><span class="bar__fill" style="--w:75%"></span></span><span class="bar__val">75%</span></div>
+                        <div class="bar"><span class="bar__label">IT Support &amp; Hardware</span><span class="bar__track"><span class="bar__fill" style="--w:85%"></span></span><span class="bar__val">85%</span></div>
                     </div>
                 </div>
-            </section>
 
-            <!--===== WORK =====-->
-            <section class="work section" id="work">
-                <h2 class="section-title"> Spark&nbsp;Projects </h2>
-
-                <div class="work__container bd-grid">
-                    <a href="https://genmail-address.netlify.app/" class="work__img">
-                        <img src="E-mail.png" alt=""> <center><b>E-Mail Address Generator <br>(Html,Css,Js) <br>(Convert Into React Web App)</b></center>
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="react1.png" alt=""><center><b>Social Media Content Maker<br>(React,Fabric.Js,Tailwind Css)</b></center>
-                    </a>
-                    <a href="http://ahamedstorestr.onlinewebshop.net/" class="work__img">
-                        <img src="AhamedStore.png" alt=""><center><b>E-Commerce Website<br>(Frontend-Html,CSS,Js) <br>(Backend-PHP,Mysql)</b></center>
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="uiux.png" alt=""><center><b>App UI/UX Design<br>(Tools-Figma ,Photoshop)</b></center>
-                    </a>
-                    <a href="https://aflalcurtainlk.netlify.app/" class="work__img">
-                        <img src="afala.png" alt=""><center><b>Curtains Shop Website<br>(Frontend-Html,CSS,Js)</b></center>
-                    </a>
-                    <a href="https://almaspark.netlify.app/" class="work__img">
-                        <img src="alma.png" alt=""><center><b>Tech-Company Website<br>(Frontend-Html,CSS,Js) <br>(With Connect Whatsapp API)</b></center>
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="python.png" alt=""><center><b>Blood Bank Management System<br>(Python-Tkinter / PyQt,MySQL )</b></center>
-                    </a>
-                    <a href="http://coiffeurbeautyseloo.onlinewebshop.net/" class="work__img">
-                        <img src="saloon.png" alt=""><center><b>Saloon  Fullstack Website <br>(Frontend-Html,CSS,Bootstrap,Js) <br>(Backend-PHP,Mysql)</b></center>
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="complaint.png" alt=""><center><b>E-Complaint Portal For Student <br>(Frontend-Html,CSS,Bootstrap,Js) <br>(Backend-PHP,Mysql)</b></center>
-                    </a>
+                <div class="tech-marquee" data-reveal aria-label="Tools and technologies I use">
+                    <div class="tech-marquee__track" id="techMarquee">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="Photoshop" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg" alt="Ubuntu" width="40" height="40" loading="lazy">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" alt="Android" width="40" height="40" loading="lazy">
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!--Maerquuee-->
-            <section class="tools-section">
-  <h3>Tools & Technologies</h3>
+        <!-- ===== SERVICES ===== -->
+        <section class="section" id="services">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">What I offer</span>
+                    <h2 class="section__title">My <span class="grad-text">Services</span></h2>
+                </header>
 
-  <div class="tools-marquee">
-    <div class="tools-track">
+                <div class="services__grid">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                        <h3>Website Development</h3>
+                        <p>Modern, responsive and fast websites built with clean code and best practices.</p>
+                        <ul>
+                            <li>Custom websites</li>
+                            <li>SEO friendly markup</li>
+                            <li>Fast performance</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
 
-      <!-- Languages -->
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" title="HTML5">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" title="JavaScript">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" title="Python">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                        <h3>Frontend Development</h3>
+                        <p>Interactive, accessible user interfaces with React, Bootstrap and Tailwind CSS.</p>
+                        <ul>
+                            <li>Pixel-perfect UI</li>
+                            <li>Mobile-first layout</li>
+                            <li>Reusable components</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
 
-      <!-- Frameworks -->
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" title="Laravel">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" title="Bootstrap">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" title="Node.js">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+                        <h3>UI/UX Design</h3>
+                        <p>Wireframes to polished prototypes for web and mobile with Figma and Photoshop.</p>
+                        <ul>
+                            <li>User flows</li>
+                            <li>Design systems</li>
+                            <li>Interactive prototypes</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
 
-      <!-- Tools -->
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" title="Git">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" title="GitHub">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" title="VS Code">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" title="Postman">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                        <h3>Business &amp; E-Commerce Sites</h3>
+                        <p>Shop and business websites with product catalogs, carts and secure checkout flows.</p>
+                        <ul>
+                            <li>Product management</li>
+                            <li>Payment ready</li>
+                            <li>Admin panels</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
 
-      <!-- Design -->
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" title="Figma">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" title="Photoshop">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                        <h3>Database Solutions</h3>
+                        <p>Relational and document database design, queries and management (MySQL, MongoDB).</p>
+                        <ul>
+                            <li>Schema design</li>
+                            <li>Optimized queries</li>
+                            <li>Data migration</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
 
-      <!-- Duplicate for smooth loop -->
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg">
+                    <article class="card service-card" data-reveal>
+                        <span class="service-card__icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                        <h3>IT Support &amp; Help Desk</h3>
+                        <p>Computer repairs, formatting, troubleshooting and day-to-day IT assistance.</p>
+                        <ul>
+                            <li>Hardware &amp; software setup</li>
+                            <li>Troubleshooting</li>
+                            <li>Network basics</li>
+                        </ul>
+                        <a href="#contact" class="btn btn--ghost btn--sm">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    </div>
-  </div>
-</section>
+        <!-- ===== PROJECTS ===== -->
+        <section class="section section--alt" id="projects">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">Things I've built</span>
+                    <h2 class="section__title">Featured <span class="grad-text">Projects</span></h2>
+                </header>
 
+                <div class="projects__toolbar" data-reveal>
+                    <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+                        <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button class="filter-tab" data-filter="Frontend" role="tab" aria-selected="false">Frontend</button>
+                        <button class="filter-tab" data-filter="Full Stack" role="tab" aria-selected="false">Full Stack</button>
+                        <button class="filter-tab" data-filter="UI/UX" role="tab" aria-selected="false">UI/UX</button>
+                        <button class="filter-tab" data-filter="Other" role="tab" aria-selected="false">Other</button>
+                    </div>
+                    <label class="search-box" for="projectSearch">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="projectSearch" placeholder="Search projects..." autocomplete="off">
+                    </label>
+                </div>
 
-            <!--===== CONTACT =====-->
-            <section class="contact section" id="contact">
-                <h2 class="section-title">Contact <i class="fa-regular fa-envelope"></i></h2>
+                <div class="projects__grid" id="projectsGrid" data-reveal></div>
+            </div>
+        </section>
+        <!-- ===== EXPERIENCE ===== -->
+        <section class="section" id="experience">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">My journey</span>
+                    <h2 class="section__title">Work <span class="grad-text">Experience</span></h2>
+                </header>
 
-                <div class="contact__container bd-grid">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input" name="name">
-                        <input type="number" placeholder="Contect Number" class="contact__input" name="number">
-                        <input type="mail" placeholder="Email" class="contact__input" name="mail">
-                        <input type="text" placeholder="Subject" class="contact__input" name="subject">
-                        <input type="button" value="Submit" class="contact__button button">
+                <div class="timeline">
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">Present</span>
+                                <span class="timeline__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Freelance</span>
+                            </div>
+                            <h3>Full Stack Developer &amp; UI/UX Designer</h3>
+                            <p class="timeline__org">AlmaSpark - Freelance Clients</p>
+                            <p>Developed and maintained websites for clients using HTML, CSS, JavaScript, React and
+                            Laravel. Collaborated with design and content teams to create user-friendly interfaces,
+                            and designed web &amp; app UI/UX using Figma and Photoshop.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">2022 - 2023</span>
+                                <span class="timeline__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Full-time</span>
+                            </div>
+                            <h3>ICT Technician</h3>
+                            <p class="timeline__org">New Tech</p>
+                            <p>Provided IT support and help desk services, handled computer repair and formatting,
+                            and supported the IT team with daily tasks and troubleshooting.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item timeline__item--cta" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <h3>Let's build something together</h3>
+                            <p>Open to freelance projects, internships and full-time opportunities in web development,
+                            UI/UX design and IT support.</p>
+                            <a href="#contact" class="btn btn--primary btn--sm">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EDUCATION ===== -->
+        <section class="section section--alt" id="education">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">Learning path</span>
+                    <h2 class="section__title">My <span class="grad-text">Education</span></h2>
+                </header>
+
+                <div class="timeline">
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">2023 - 2027</span>
+                                <span class="timeline__date"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> University</span>
+                            </div>
+                            <h3>Bachelor of Applied Information Technology (R)</h3>
+                            <p class="timeline__org">SLTC Research University</p>
+                            <p>Currently pursuing a degree focused on software development, information systems and
+                            modern web technologies.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">2022 - 2023</span>
+                                <span class="timeline__date"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> NVQ-04</span>
+                            </div>
+                            <h3>Information Communication Technology Technician</h3>
+                            <p class="timeline__org">Sri Lanka Youth Council</p>
+                            <p>Advanced ICT technician training covering computer hardware, networking and IT support.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">2021 - 2022</span>
+                                <span class="timeline__date"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> NVQ-03</span>
+                            </div>
+                            <h3>Computer Application Assistant</h3>
+                            <p class="timeline__org">Sri Lanka Youth Council</p>
+                            <p>Foundation in computer applications, office software and basic system maintenance.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__dot" aria-hidden="true"></span>
+                        <div class="card timeline__card">
+                            <div class="timeline__meta">
+                                <span class="timeline__badge">Online</span>
+                                <span class="timeline__date"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Certificate</span>
+                            </div>
+                            <h3>Web Designing, Data Science, Python &amp; UI/UX Design</h3>
+                            <p class="timeline__org">Free Open Source Online Learning Center</p>
+                            <p>Self-paced certifications covering web design, data science, Python programming and
+                            UI/UX design fundamentals.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="section" id="contact">
+            <div class="container">
+                <header class="section__head" data-reveal>
+                    <span class="section__eyebrow">Let's talk</span>
+                    <h2 class="section__title">Get In <span class="grad-text">Touch</span></h2>
+                </header>
+
+                <div class="contact__grid">
+                    <div class="contact__info" data-reveal>
+                        <p class="contact__lead">
+                            Have a project in mind, a question, or just want to say hi? Feel free to reach out -
+                            I usually reply within 24 hours.
+                        </p>
+
+                        <ul class="contact__cards">
+                            <li class="contact-card">
+                                <span class="contact-card__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                                <div>
+                                    <span class="contact-card__label">Email</span>
+                                    <a href="mailto:mohamedaflan968@gmail.com" class="contact-card__value">mohamedaflan968@gmail.com</a>
+                                    <button class="copy-btn" type="button" data-copy="mohamedaflan968@gmail.com">Copy <i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                                </div>
+                            </li>
+                            <li class="contact-card">
+                                <span class="contact-card__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                                <div>
+                                    <span class="contact-card__label">Phone</span>
+                                    <a href="tel:+94760562969" class="contact-card__value">+94 76 056 2969</a>
+                                </div>
+                            </li>
+                            <li class="contact-card">
+                                <span class="contact-card__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                                <div>
+                                    <span class="contact-card__label">WhatsApp</span>
+                                    <a href="https://wa.me/94760562969" target="_blank" rel="noopener noreferrer" class="contact-card__value">Chat on WhatsApp</a>
+                                </div>
+                            </li>
+                            <li class="contact-card">
+                                <span class="contact-card__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                                <div>
+                                    <span class="contact-card__label">Location</span>
+                                    <span class="contact-card__value">Sammanthurai, Sri Lanka</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="contact__social">
+                            <span>Follow me:</span>
+                            <a href="#social" class="social-btn" aria-label="GitHub (add your URL)"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                            <a href="#social" class="social-btn" aria-label="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                            <a href="#social" class="social-btn" aria-label="Facebook (add your URL)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                            <a href="#social" class="social-btn" aria-label="Instagram (add your URL)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://wa.me/94760562969" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <form class="card contact-form" id="contactForm" novalidate data-reveal>
+                        <h3 class="contact-form__title">Send a message</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cf-name">Name</label>
+                                <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cf-email">Email</label>
+                                <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cf-subject">Subject</label>
+                            <input type="text" id="cf-subject" name="subject" placeholder="Project idea, question..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <p class="form-error" id="formError" role="alert"></p>
+                        <button type="submit" class="btn btn--primary btn--block" id="formSubmit">
+                            <span class="form-submit-label">Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+                            <span class="form-submit-loading" hidden><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending...</span>
+                        </button>
+                        <p class="form-note">This opens your email app with the message pre-filled. You can also reach me
+                        directly on WhatsApp for a faster reply.</p>
                     </form>
                 </div>
-            </section>
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title">AlmaSpark CodeCraft  </p>
-            <div class="footer__social">
-                <a href="#" class="footer__icon"><i class='bx bxl-facebook' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-instagram' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-twitter' ></i></a>
             </div>
-            <p class="footer__copy">© Mohamed Aflan — Keep Creating. Keep Coding. ❤    </p>
-        </footer>
+        </section>
 
+        <!-- ===== CTA BAND ===== -->
+        <section class="cta-band" data-reveal>
+            <div class="container cta-band__inner">
+                <div>
+                    <h2 class="cta-band__title">Have a project in mind?</h2>
+                    <p class="cta-band__text">Let's work together to turn your idea into a modern, fast and beautiful digital product.</p>
+                </div>
+                <div class="cta-band__actions">
+                    <a href="#contact" class="btn btn--light">Let's Work Together <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/94760562969" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--on-dark">WhatsApp Me <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <a href="#home" class="brand brand--footer" aria-label="Mohamed Aflan - back to top">
+                    <span class="brand__mark">MA</span>
+                    <span class="brand__text">Mohamed <em>Aflan</em></span>
+                </a>
+                <p>Full stack developer &amp; UI/UX designer from Sri Lanka, building fast, responsive and
+                accessible web experiences.</p>
+            </div>
 
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
+            <div class="footer__col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
 
-        <!--===== MAIN JS =====-->
-        <script src="script.js"></script>
-    </body>
+            <div class="footer__col">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#services">Website Development</a></li>
+                    <li><a href="#services">Frontend Development</a></li>
+                    <li><a href="#services">UI/UX Design</a></li>
+                    <li><a href="#services">Database Solutions</a></li>
+                    <li><a href="#services">IT Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:mohamedaflan968@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> mohamedaflan968@gmail.com</a></li>
+                    <li><a href="tel:+94760562969"><i class="fa-solid fa-phone" aria-hidden="true"></i> +94 76 056 2969</a></li>
+                    <li><a href="https://wa.me/94760562969" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+                    <li><a href="Qr%20Generator/text.html"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> QR Code Generator</a></li>
+                </ul>
+                <div class="footer__social">
+                    <a href="#social" aria-label="GitHub (add your URL)"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="#social" aria-label="LinkedIn (add your URL)"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="#social" aria-label="Facebook (add your URL)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/94760562969" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom container">
+            <p>&copy; <span id="year">2026</span> Mohamed Aflan. All rights reserved.</p>
+            <p>Brand: <strong>AlmaSpark CodeCraft</strong> &mdash; Keep Creating. Keep Coding.</p>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING UI ===== -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <a class="whatsapp-float" href="https://wa.me/94760562969?text=Hi%20Aflan!%20I%20visited%20your%20portfolio%20and%20I'd%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- ===== PROJECT DETAIL MODAL ===== -->
+    <div class="modal" id="projectModal" aria-hidden="true">
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal__close" type="button" data-modal-close aria-label="Close dialog">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <div class="modal__media">
+                <img id="modalImage" src="" alt="">
+                <span class="badge modal__badge" id="modalBadge"></span>
+            </div>
+            <div class="modal__body">
+                <h3 id="modalTitle"></h3>
+                <p class="modal__overview" id="modalOverview"></p>
+                <h4>Problem</h4>
+                <p id="modalProblem"></p>
+                <h4>Solution</h4>
+                <p id="modalSolution"></p>
+                <h4>Key Features</h4>
+                <ul class="modal__features" id="modalFeatures"></ul>
+                <h4>Technologies</h4>
+                <div class="chips" id="modalTech"></div>
+                <div class="modal__actions">
+                    <a href="#" id="modalDemo" class="btn btn--primary" target="_blank" rel="noopener noreferrer" hidden>Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="#" id="modalGithub" class="btn btn--ghost" target="_blank" rel="noopener noreferrer" hidden>GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>

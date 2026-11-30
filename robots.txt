@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/generate.ps1
+
+Sitemap: https://your-site-domain.com/sitemap.xml

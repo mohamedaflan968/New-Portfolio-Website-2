@@ -1,0 +1,21 @@
+{
+  "name": "Mohamed Aflan — Full Stack Developer & UI/UX Designer",
+  "short_name": "Aflan",
+  "description": "Portfolio of Mohamed Aflan, a full stack developer and UI/UX designer from Sri Lanka.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
