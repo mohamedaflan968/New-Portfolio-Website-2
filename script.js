@@ -267,9 +267,30 @@ if (navToggle && navList) {
   $$(".nav__link", navList).forEach((link) => link.addEventListener("click", closeMenu));
 }
 
-/* ---------- Active nav link ---------- */
+/* ---------- Skill bar levels ---------- */
+$$("[data-level]").forEach((fill) => {
+  fill.style.setProperty("--w", fill.dataset.level + "%");
+});
+
+/* ---------- Active nav link + sliding indicator ---------- */
 const navLinks = $$(".nav__link");
 const sections = $$("section[id]");
+const navWrap = $("#navListWrap");
+const navIndicator = $(".nav__indicator", navWrap || document);
+
+function updateNavIndicator() {
+  if (!navWrap || !navIndicator) return;
+  const active = $(".nav__link.is-active", navWrap);
+  if (!active) return;
+
+  const wrapRect = navWrap.getBoundingClientRect();
+  const linkRect = active.getBoundingClientRect();
+  navWrap.style.setProperty("--nav-x", Math.round(linkRect.left - wrapRect.left) + "px");
+  navWrap.style.setProperty("--nav-y", Math.round(linkRect.top - wrapRect.top) + "px");
+  navWrap.style.setProperty("--nav-w", Math.round(linkRect.width) + "px");
+  navWrap.style.setProperty("--nav-h", Math.round(linkRect.height) + "px");
+  navIndicator.classList.add("is-ready");
+}
 
 function updateActiveLink() {
   const pos = window.scrollY + 110;
@@ -281,6 +302,13 @@ function updateActiveLink() {
     const match = link.getAttribute("href") === "#" + currentId;
     link.classList.toggle("is-active", match);
   });
+  updateNavIndicator();
+}
+
+window.addEventListener("resize", updateNavIndicator, { passive: true });
+window.addEventListener("load", updateNavIndicator);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateNavIndicator).catch(() => {});
 }
 
 /* ---------- Typing animation ---------- */
@@ -473,6 +501,8 @@ function openModal(id) {
   fillModal(p);
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
+  modal.removeAttribute("inert");
+  modal.inert = false;
   document.body.classList.add("no-scroll");
   const closeBtn = $(".modal__close", modal);
   if (closeBtn) closeBtn.focus();
@@ -482,6 +512,8 @@ function closeModal() {
   if (!modal) return;
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
+  modal.setAttribute("inert", "");
+  modal.inert = true;
   document.body.classList.remove("no-scroll");
   if (lastFocused) lastFocused.focus();
 }

@@ -1,0 +1,9 @@
+{
+  "name": "mohamed-aflan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio site — no runtime dependencies",
+  "scripts": {
+    "build": "node scripts/verify.mjs"
+  }
+}
