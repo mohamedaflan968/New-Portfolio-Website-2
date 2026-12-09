@@ -1,0 +1,256 @@
+.admin-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.admin-shell {
+  width: min(100% - 36px, 960px);
+  margin: 0 auto;
+  padding: 24px 0 64px;
+}
+
+.admin-topbar,
+.admin-heading,
+.admin-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-topbar {
+  margin-bottom: 44px;
+}
+
+.admin-login {
+  width: min(100%, 470px);
+  margin: 9vh auto 0;
+  padding: 32px;
+}
+
+.admin-login h1,
+.admin-heading h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  margin: 4px 0 8px;
+}
+
+.admin-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-title__logo {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-primary);
+}
+
+.admin-muted {
+  display: block;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.admin-eyebrow {
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.admin-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.admin-form label {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .9rem;
+}
+
+.admin-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.admin-form input[type="file"] {
+  padding: 8px;
+}
+
+.admin-file-hint {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.admin-message {
+  min-height: 1.25em;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.admin-message.is-error {
+  color: #f87171;
+}
+
+.admin-message.is-success {
+  color: #34d399;
+}
+
+.admin-form .btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.admin-dashboard[hidden],
+.admin-login[hidden] {
+  display: none;
+}
+
+.admin-heading {
+  margin-bottom: 24px;
+}
+
+.admin-stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 24px;
+}
+
+.admin-stat__icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--gradient-soft);
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.admin-stat__label,
+.admin-stat__value {
+  display: block;
+}
+
+.admin-stat__label {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.admin-stat__value {
+  margin: 1px 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+}
+
+.admin-section {
+  margin-top: 22px;
+  padding: 26px;
+}
+
+.admin-section__head h2 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.admin-project-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.admin-project-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.admin-project-row img {
+  width: 76px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.admin-project-row h3 {
+  overflow: hidden;
+  font-size: .95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-project-row p {
+  overflow: hidden;
+  max-width: 560px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .admin-shell {
+    width: min(100% - 24px, 960px);
+    padding-top: 16px;
+  }
+
+  .admin-topbar {
+    margin-bottom: 24px;
+  }
+
+  .admin-login,
+  .admin-section {
+    padding: 20px;
+  }
+
+  .admin-project-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .admin-project-row img {
+    width: 58px;
+    height: 50px;
+  }
+
+  .admin-project-row .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

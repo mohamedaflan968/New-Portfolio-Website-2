@@ -319,13 +319,6 @@
                             <span>Ln 13, Col 3</span>
                         </div>
                     </div>
-
-                    <div class="hero__frame">
-                        <img src="me new2.png" alt="Portrait of Mohamed Aflan, full stack developer and UI/UX designer" width="427" height="585" fetchpriority="high">
-                        <span class="float-chip float-chip--1"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Dev</span>
-                        <span class="float-chip float-chip--2"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> UI/UX</span>
-                        <span class="float-chip float-chip--3"><i class="fa-solid fa-headset" aria-hidden="true"></i> IT Support</span>
-                    </div>
                 </div>
             </div>
 
@@ -919,6 +912,7 @@
                 <img id="modalImage" src="assets/og-image.png" alt="Project preview">
                 <span class="badge modal__badge" id="modalBadge"></span>
             </div>
+            <div class="modal__gallery" id="modalGallery" aria-label="Project images" hidden></div>
             <div class="modal__body">
                 <h3 id="modalTitle">Project details</h3>
                 <p class="modal__overview" id="modalOverview"></p>
@@ -938,6 +932,8 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

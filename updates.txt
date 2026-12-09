@@ -2,3 +2,22 @@ Add New Least Link On Project
 1.almaspark -https://alma-spar-k.vercel.app/
 
 2.Hide Double Click Option 
+
+
+ithula Project Add pannna Admin Panel aa add panna poran so add admin login on this project .without any Contant chnages and Style chnages . admin login and after post some project (Project Name, imges , Link ,About Project   . in website project area Shows Projects area.   and admin can see the Website Visters Count . ithula backend supabase use pannaaa poran so . single sql file aa thaa with admin username and password. 
+
+
+
+Portfolio_2026
+65GL_FL,xVZ.M#?    - Admin login 
+
+
+
+
+admin@example.com
+65GL_FL,xVZ.M#?
+Admin
+
+
+Project URL-https://mfajmykoksxobctzgjhr.supabase.co
+Publishble Key-sb_publishable_IX8BLKnWoQm36AzeLTsMjA_onTJUGIh

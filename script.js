@@ -382,23 +382,44 @@ function animateCounter(el) {
 
 /* ---------- Render projects ---------- */
 const projectsGrid = $("#projectsGrid");
+let visibleProjects = PROJECTS.slice();
+const projectById = new Map(PROJECTS.map((project) => [String(project.id), project]));
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function safeLink(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value, window.location.href);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch (e) {
+    return "";
+  }
+}
 
 function projectCard(p) {
-  const techChips = p.tech.map((t) => '<span class="chip">' + t + "</span>").join("");
+  const tech = Array.isArray(p.tech) ? p.tech : [];
+  const techChips = tech.map((t) => '<span class="chip">' + escapeHTML(t) + "</span>").join("");
   const actions = [];
-  actions.push('<button type="button" class="btn btn--ghost btn--sm" data-details="' + p.id + '">View Details <i class="fa-solid fa-eye" aria-hidden="true"></i></button>');
-  if (p.demo) actions.push('<a class="btn btn--outline btn--sm" href="' + p.demo + '" target="_blank" rel="noopener noreferrer">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>');
-  if (p.github) actions.push('<a class="btn btn--outline btn--sm" href="' + p.github + '" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>');
+  actions.push('<button type="button" class="btn btn--ghost btn--sm" data-details="' + escapeHTML(p.id) + '">View Details <i class="fa-solid fa-eye" aria-hidden="true"></i></button>');
+  const demo = safeLink(p.demo);
+  const github = safeLink(p.github);
+  if (demo) actions.push('<a class="btn btn--outline btn--sm" href="' + escapeHTML(demo) + '" target="_blank" rel="noopener noreferrer">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>');
+  if (github) actions.push('<a class="btn btn--outline btn--sm" href="' + escapeHTML(github) + '" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>');
 
   return (
-    '<article class="card project-card" data-category="' + p.category + '" data-search="' + (p.name + " " + p.tech.join(" ") + " " + p.category).toLowerCase() + '">' +
+    '<article class="card project-card" data-category="' + escapeHTML(p.category || "Other") + '" data-search="' + escapeHTML((p.name + " " + tech.join(" ") + " " + (p.category || "Other")).toLowerCase()) + '">' +
       '<div class="project-card__media">' +
-        '<img src="' + p.image + '" alt="' + p.alt + '" loading="lazy" width="1200" height="630">' +
-        '<span class="badge">' + p.category + "</span>" +
+        '<img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.alt) + '" loading="lazy" width="1200" height="630">' +
+        '<span class="badge">' + escapeHTML(p.category || "Other") + "</span>" +
       "</div>" +
       '<div class="project-card__body">' +
-        "<h3>" + p.name + "</h3>" +
-        "<p>" + p.short + "</p>" +
+        "<h3>" + escapeHTML(p.name) + "</h3>" +
+        "<p>" + escapeHTML(p.short) + "</p>" +
         '<div class="chips">' + techChips + "</div>" +
         '<div class="project-card__actions">' + actions.join("") + "</div>" +
       "</div>" +
@@ -407,7 +428,12 @@ function projectCard(p) {
 }
 
 if (projectsGrid) {
-  projectsGrid.innerHTML = PROJECTS.map(projectCard).join("");
+  function renderProjectCards() {
+    projectsGrid.innerHTML = visibleProjects.map(projectCard).join("");
+    $$(".project-card", projectsGrid).forEach((card, i) => { card.dataset.id = i; });
+  }
+
+  renderProjectCards();
 
   /* ---------- Filter + search ---------- */
   const filterTabs = $$(".filter-tab");
@@ -444,9 +470,6 @@ if (projectsGrid) {
     }
   }
 
-  // give each card an id for timers
-  $$(".project-card", projectsGrid).forEach((card, i) => { card.dataset.id = i; });
-
   filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       filterTabs.forEach((t) => {
@@ -463,6 +486,57 @@ if (projectsGrid) {
   if (searchInput) {
     searchInput.addEventListener("input", applyFilter);
   }
+
+  const settings = window.PORTFOLIO_SUPABASE_CONFIG || {};
+  const supabaseClient = window.supabase && settings.url && settings.anonKey &&
+    !settings.url.includes("YOUR-PROJECT") && !settings.anonKey.includes("YOUR_SUPABASE")
+    ? window.supabase.createClient(settings.url, settings.anonKey)
+    : null;
+
+  if (supabaseClient) {
+    supabaseClient.from("portfolio_projects").select("id,title,images,project_url,about_project,created_at")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (error || !data) return;
+        const addedProjects = data.map((row) => ({
+          id: "supabase-" + row.id,
+          remoteId: row.id,
+          name: row.title,
+          category: "Other",
+          images: Array.isArray(row.images) ? row.images : [],
+          image: Array.isArray(row.images) ? row.images[0] : "",
+          alt: row.title + " project preview",
+          tech: [],
+          demo: row.project_url,
+          github: null,
+          short: row.about_project,
+          overview: row.about_project,
+          problem: "",
+          solution: "",
+          features: []
+        })).filter((project) => project.image);
+        addedProjects.forEach((project) => projectById.set(String(project.id), project));
+        visibleProjects = PROJECTS.concat(addedProjects);
+        renderProjectCards();
+        applyFilter();
+      });
+
+    try {
+      let visitId = sessionStorage.getItem("portfolio-visit-id");
+      if (!visitId) {
+        visitId = window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+              const r = Math.random() * 16 | 0;
+              return (c === "x" ? r : (r & 3 | 8)).toString(16);
+            });
+        sessionStorage.setItem("portfolio-visit-id", visitId);
+      }
+      supabaseClient.rpc("record_portfolio_visit", { p_session_id: visitId });
+    } catch (e) {
+      // Visitor counting should not interrupt the portfolio if browser storage is unavailable.
+    }
+  }
 }
 
 /* ---------- Project modal ---------- */
@@ -475,27 +549,60 @@ function fillModal(p) {
   $("#modalBadge").textContent = p.category;
   $("#modalTitle").textContent = p.name;
   $("#modalOverview").textContent = p.overview;
-  $("#modalProblem").textContent = p.problem;
-  $("#modalSolution").textContent = p.solution;
+  $("#modalProblem").textContent = p.problem || "";
+  $("#modalSolution").textContent = p.solution || "";
+  $("#modalProblem").previousElementSibling.hidden = !p.problem;
+  $("#modalProblem").hidden = !p.problem;
+  $("#modalSolution").previousElementSibling.hidden = !p.solution;
+  $("#modalSolution").hidden = !p.solution;
 
   const feats = $("#modalFeatures");
   feats.innerHTML = "";
-  p.features.forEach((f) => {
+  const features = Array.isArray(p.features) ? p.features : [];
+  features.forEach((f) => {
     const li = document.createElement("li");
     li.textContent = f;
     feats.appendChild(li);
   });
+  feats.previousElementSibling.hidden = features.length === 0;
+  feats.hidden = features.length === 0;
 
-  $("#modalTech").innerHTML = p.tech.map((t) => '<span class="chip">' + t + "</span>").join("");
+  const tech = Array.isArray(p.tech) ? p.tech : [];
+  $("#modalTech").innerHTML = tech.map((t) => '<span class="chip">' + escapeHTML(t) + "</span>").join("");
+  $("#modalTech").previousElementSibling.hidden = tech.length === 0;
+  $("#modalTech").hidden = tech.length === 0;
+
+  const gallery = $("#modalGallery");
+  const images = Array.isArray(p.images) && p.images.length ? p.images : [p.image];
+  gallery.replaceChildren();
+  gallery.hidden = images.length < 2;
+  images.forEach((src, index) => {
+    const button = document.createElement("button");
+    const image = document.createElement("img");
+    button.type = "button";
+    button.className = "modal__gallery-item";
+    if (index === 0) button.classList.add("is-active");
+    button.setAttribute("aria-label", "View project image " + (index + 1));
+    image.src = src;
+    image.alt = p.name + " image " + (index + 1);
+    button.appendChild(image);
+    button.addEventListener("click", () => {
+      $("#modalImage").src = src;
+      $("#modalImage").alt = image.alt;
+      $$(".modal__gallery-item", gallery).forEach((item) => item.classList.toggle("is-active", item === button));
+    });
+    gallery.appendChild(button);
+  });
 
   const demo = $("#modalDemo");
   const gh = $("#modalGithub");
-  if (p.demo) { demo.href = p.demo; demo.hidden = false; } else { demo.hidden = true; }
+  const demoUrl = safeLink(p.demo);
+  if (demoUrl) { demo.href = demoUrl; demo.hidden = false; } else { demo.hidden = true; }
   if (p.github) { gh.href = p.github; gh.hidden = false; } else { gh.hidden = true; }
 }
 
 function openModal(id) {
-  const p = PROJECTS.find((x) => x.id === id);
+  const p = projectById.get(String(id));
   if (!p || !modal) return;
   lastFocused = document.activeElement;
   fillModal(p);
@@ -528,7 +635,7 @@ if (modal) {
 
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-details]");
-  if (btn) openModal(parseInt(btn.dataset.details, 10));
+  if (btn) openModal(btn.dataset.details);
 });
 
 /* ---------- Contact form ---------- */
@@ -739,4 +846,34 @@ if (intro && $("#introType")) {
 } else {
   initRevealAnimation();
 }
+
+// Disable right click
+document.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+});
+
+// Disable developer shortcuts
+document.addEventListener("keydown", function(e){
+
+    // F12
+    if(e.key === "F12"){
+        e.preventDefault();
+    }
+
+    // Ctrl + Shift + I (Inspect)
+    if(e.ctrlKey && e.shiftKey && e.key === "I"){
+        e.preventDefault();
+    }
+
+    // Ctrl + Shift + J (Console)
+    if(e.ctrlKey && e.shiftKey && e.key === "J"){
+        e.preventDefault();
+    }
+
+    // Ctrl + U (View Source)
+    if(e.ctrlKey && e.key === "u"){
+        e.preventDefault();
+    }
+
+});
 

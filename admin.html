@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0b1220">
+    <title>Portfolio Admin | Mohamed Aflan</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+    <main class="admin-shell">
+        <header class="admin-topbar">
+            <a class="brand" href="index.html" aria-label="Back to portfolio">
+                <span class="brand__mark">MA</span>
+                <span class="brand__text">Portfolio <em>Admin</em></span>
+            </a>
+            <a class="btn btn--ghost btn--sm" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> View website</a>
+        </header>
+
+        <section class="admin-login card" id="adminLoginPanel" aria-labelledby="loginTitle">
+            <span class="admin-eyebrow">Secure dashboard</span>
+            <h1 class="admin-title" id="loginTitle"><img class="admin-title__logo" src="assets/favicon.svg" alt="" width="42" height="42"> <span>Admin <span class="grad-text">Login</span></span></h1>
+            <p class="admin-muted">Sign in with the admin username and password configured in Supabase.</p>
+            <form id="adminLoginForm" class="admin-form">
+                <label for="adminUsername">Username</label>
+                <input id="adminUsername" name="username" type="text" autocomplete="username" required>
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+                <p class="admin-message" id="loginMessage" role="status" aria-live="polite"></p>
+                <button class="btn btn--primary" id="loginButton" type="submit">Sign in <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+            </form>
+        </section>
+
+        <section class="admin-dashboard" id="adminDashboard" hidden>
+            <div class="admin-heading">
+                <div>
+                    <span class="admin-eyebrow">Portfolio management</span>
+                    <h1 class="admin-title"><img class="admin-title__logo" src="assets/favicon.svg" alt="" width="42" height="42"> <span>Admin <span class="grad-text">Dashboard</span></span></h1>
+                </div>
+                <button class="btn btn--ghost btn--sm" id="logoutButton" type="button">Log out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button>
+            </div>
+
+            <section class="admin-stat card" aria-label="Website visitor count">
+                <span class="admin-stat__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                <div>
+                    <span class="admin-stat__label">Website visitors</span>
+                    <strong class="admin-stat__value" id="visitorCount">—</strong>
+                    <span class="admin-muted">Unique browser tab sessions</span>
+                </div>
+            </section>
+
+            <section class="admin-section card" aria-labelledby="addProjectTitle">
+                <div class="admin-section__head">
+                    <div>
+                        <span class="admin-eyebrow">Publish to your website</span>
+                        <h2 id="addProjectTitle">Add a project</h2>
+                    </div>
+                </div>
+                <form id="projectForm" class="admin-form admin-form--project">
+                    <label for="projectName">Project name</label>
+                    <input id="projectName" name="title" type="text" maxlength="120" required>
+
+                    <label for="projectImages">Project images <span class="admin-muted">(up to 8 images, 10 MB each)</span></label>
+                    <input id="projectImages" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
+                    <span class="admin-file-hint" id="imageSelectionHint">JPEG, PNG, WebP or GIF</span>
+
+                    <label for="projectLink">Project link</label>
+                    <input id="projectLink" name="link" type="url" placeholder="https://example.com">
+
+                    <label for="projectAbout">About project</label>
+                    <textarea id="projectAbout" name="about" rows="5" maxlength="5000" required></textarea>
+
+                    <p class="admin-message" id="projectMessage" role="status" aria-live="polite"></p>
+                    <button class="btn btn--primary" id="addProjectButton" type="submit">Publish project <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                </form>
+            </section>
+
+            <section class="admin-section card" aria-labelledby="publishedProjectsTitle">
+                <div class="admin-section__head">
+                    <div>
+                        <span class="admin-eyebrow">Supabase projects</span>
+                        <h2 id="publishedProjectsTitle">Published projects</h2>
+                    </div>
+                    <button class="btn btn--ghost btn--sm" id="refreshButton" type="button"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button>
+                </div>
+                <p class="admin-message" id="projectsMessage" role="status" aria-live="polite"></p>
+                <div class="admin-project-list" id="adminProjectList"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
